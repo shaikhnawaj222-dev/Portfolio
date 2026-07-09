@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth !important;
+}
+
+@theme {
+  /* Color Palette - Light & Dark modes */
+  --color-bg-light: #F8FAFC;
+  --color-bg-dark: #050816;
+  --color-surface-light: #FFFFFF;
+  --color-surface-dark: #111827;
+  --color-primary-light: #2563EB;
+  --color-primary-dark: #60A5FA;
+  --color-accent-light: #06B6D4;
+  --color-accent-dark: #22D3EE;
+  --color-success-light: #22C55E;
+  --color-success-dark: #22C55E;
+  --color-text-light: #0F172A;
+  --color-text-dark: #F8FAFC;
+  --color-secondary-light: #64748B;
+  --color-secondary-dark: #CBD5E1;
+  --color-border-light: rgba(15, 23, 42, 0.08);
+  --color-border-dark: rgba(255, 255, 255, 0.08);
+
+  /* Fonts */
+  --font-space: 'Outfit', sans-serif;
+  
+  /* Animations */
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+  }
+}
+
+/* Base Styles & Custom Utilities */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Sora', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-light);
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: var(--color-bg-dark);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(37, 99, 235, 0.3);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(96, 165, 250, 0.3);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 99, 235, 0.6);
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(96, 165, 250, 0.6);
+  }
+}
+
+/* Glassmorphism Styles */
+.glass {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dark .glass {
+  background: rgba(17, 24, 39, 0.45);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-premium {
+  background: rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+}
+
+.dark .glass-premium {
+  background: rgba(17, 24, 39, 0.65);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
+}
+
+/* Glowing text and borders */
+.text-glow-blue {
+  text-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+}
+
+.dark .text-glow-blue {
+  text-shadow: 0 0 20px rgba(96, 165, 250, 0.6);
+}
+
+.dark .text-glow-cyan {
+  text-shadow: 0 0 20px rgba(34, 211, 238, 0.6);
+}
+
+.glow-card {
+  transition: box-shadow 0.3s ease;
+}
+
+.glow-card:hover {
+  box-shadow: 0 0 30px rgba(37, 99, 235, 0.2);
+}
+
+.dark .glow-card:hover {
+  box-shadow: 0 0 35px rgba(96, 165, 250, 0.15);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Typing animation cursor blinking */
+.cursor-blink::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { color: transparent }
+  50% { color: currentColor }
+}
